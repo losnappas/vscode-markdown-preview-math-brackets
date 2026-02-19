@@ -1,8 +1,7 @@
 { pkgs, ... }:
 {
   treefmt.programs = {
-    biome.enable = true;
-    # prettier.enable = true;
+    prettier.enable = true;
   };
 
   make-shells.typescript = {
@@ -11,7 +10,6 @@
       package-version-server
       vscode-langservers-extracted
       tailwindcss-language-server
-      biome
 
       bun
       # nodejs

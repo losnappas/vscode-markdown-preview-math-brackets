@@ -1,46 +1,49 @@
 {
-	"name": "markdown-preview-math-brackets",
-	"displayName": "markdown-preview-math-brackets",
-	"description": "Support \\[, \\], \\(, \\) in the markdown preview",
-	"version": "0.0.1",
-	"engines": {
-		"vscode": "^1.109.0"
-	},
-	"categories": ["Other"],
-	"activationEvents": [],
-	"main": "./out/extension.js",
-	"contributes": {
-		"commands": [
-			{
-				"command": "markdown-preview-math-brackets.helloWorld",
-				"title": "Hello World"
-			}
-		]
-	},
-	"scripts": {
-		"vscode:prepublish": "bun run compile",
-		"compile": "tsc -p ./",
-		"watch": "tsc -watch -p ./",
-		"pretest": "bun run compile && bun run lint",
-		"lint": "eslint src",
-		"test": "bun run ./src/test/*.test.ts",
-		"test:vscode": "vscode-test"
-	},
-	"devDependencies": {
-		"@types/markdown-it": "^12.2.3",
-		"@types/mocha": "^10.0.10",
-		"@types/node": "22.x",
-		"@types/vscode": "^1.109.0",
-		"@vscode/test-cli": "^0.0.12",
-		"@vscode/test-electron": "^2.5.2",
-		"eslint": "^9.39.2",
-		"markdown-it-testgen": "^0.1.6",
-		"tape": "^5.9.0",
-		"typescript": "^5.9.3",
-		"typescript-eslint": "^8.54.0"
-	},
-	"dependencies": {
-		"katex": "^0.16.28",
-		"markdown-it": "^14.0.0"
-	}
+  "name": "markdown-preview-math-brackets",
+  "displayName": "markdown-preview-math-brackets",
+  "description": "Support \\[, \\], \\(, \\) in the markdown preview",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.109.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "markdown.markdownItPlugins": true
+  },
+  "capabilities": {
+    "virtualWorkspaces": true,
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "bun run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "bun run compile && bun run lint",
+    "lint": "eslint src",
+    "test": "bun run ./src/test/*.test.ts",
+    "test:vscode": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/markdown-it": "^12.2.3",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "^1.109.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.39.2",
+    "markdown-it-testgen": "^0.1.6",
+    "tape": "^5.9.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.54.0"
+  },
+  "dependencies": {
+    "katex": "^0.16.28",
+    "markdown-it": "^14.0.0"
+  }
 }
