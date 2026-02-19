@@ -19,3 +19,4 @@ flake.nix
 nix/**
 .jj/**
 .direnv/**
+.github/**
