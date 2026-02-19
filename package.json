@@ -8,7 +8,7 @@
 	},
 	"categories": ["Other"],
 	"activationEvents": [],
-	"main": "./out/extension.js",
+	"main": "./dist/extension.js",
 	"contributes": {
 		"markdown.markdownItPlugins": true
 	},
@@ -23,9 +23,10 @@
 		"url": "https://github.com/losnappas/vscode-markdown-preview-math-brackets"
 	},
 	"scripts": {
-		"vscode:prepublish": "bun run compile",
+		"vscode:prepublish": "bun run bundle",
 		"compile": "tsc -p ./",
-		"watch": "tsc -watch -p ./",
+		"bundle": "esbuild ./src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --minify",
+		"watch": "esbuild ./src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --watch",
 		"pretest": "bun run compile && bun run lint",
 		"lint": "eslint src",
 		"test": "bun run ./src/test/*.test.ts",
@@ -38,6 +39,7 @@
 		"@types/vscode": "^1.109.0",
 		"@vscode/test-cli": "^0.0.12",
 		"@vscode/test-electron": "^2.5.2",
+		"esbuild": "^0.27.3",
 		"eslint": "^9.39.2",
 		"markdown-it-testgen": "^0.1.6",
 		"tape": "^5.9.0",
